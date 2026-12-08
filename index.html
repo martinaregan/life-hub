@@ -302,7 +302,6 @@ nav.tabs{flex:none;position:relative;z-index:30;background:var(--card);border-to
 .sline+.snums{margin-top:12px}
 .snums div{font-weight:600}
 .srow b{font-weight:700}.srow b small{font-weight:600;opacity:.75}
-.hb-dot{display:inline-block;width:10px;height:10px;margin-left:6px;vertical-align:0}
 .snums b{white-space:nowrap}.xsum .snums b{font-size:20px}
 .xsum{position:relative;overflow:hidden}.xsum>:not(.snow){position:relative}
 .ch h3{font-weight:800}
@@ -332,6 +331,78 @@ nav.tabs{flex:none;position:relative;z-index:30;background:var(--card);border-to
 .acc[open] summary:after{transform:rotate(90deg)}
 .acc p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--mute);white-space:pre-line}
 .acc p.ak{color:var(--ink)}
+
+.hbeat{position:relative;border-radius:28px;padding:20px 20px 18px;margin-bottom:16px;background:#1d1418;color:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.hb-top{display:flex;align-items:center;justify-content:space-between}
+.hbeat .kick{color:#f6a9c0;margin:0}
+.ecg{width:100%;height:80px;display:block;margin:8px 0 6px}
+.ecg path{fill:none;stroke:#f0587f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:ecg 2.4s linear infinite;filter:drop-shadow(0 0 6px rgba(240,88,127,.7))}
+@keyframes ecg{to{stroke-dashoffset:-900}}
+@media (prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}.hb-dot{animation:none}}
+.htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ht{border-radius:18px;padding:12px;background:color-mix(in srgb,var(--h) 22%,transparent);border:1px solid color-mix(in srgb,var(--h) 45%,transparent)}
+.ht b{display:block;font-size:22px;font-weight:900;color:var(--h)}
+.ht span{display:block;font-size:12px;font-weight:800;opacity:.85;margin-top:2px}
+.slate{border-radius:22px;overflow:hidden;margin-bottom:16px;background:#0e0e0e;color:#f2f2f2;box-shadow:var(--shadow);border:1px solid #222}
+.clap{height:26px;background:repeating-linear-gradient(-45deg,#f2f2f2 0 18px,#0e0e0e 18px 36px)}
+.sl-main{padding:22px 16px 18px;text-align:center}
+.sl-main b{display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.sl-main span{display:block;margin-top:6px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bdbdbd}
+.slate .sub{margin:0;padding:14px 18px 16px;text-align:center;font-size:15px;font-weight:700;color:#f5d547;background:#000;text-shadow:0 1px 0 #000}
+.xhero{position:relative;overflow:hidden}
+.cur{display:inline-block;width:9px;height:16px;background:#c9d1d9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.med .card{background:#1a1316;border:1px solid #33222a;color:#f6e9eb;box-shadow:0 0 0 1px rgba(240,88,127,.04),0 6px 18px rgba(0,0,0,.25)}
+.med .card h3,.med .card b{color:#f6e9eb}
+.med .card small,.med .card .sub,.med .card .when,.med .card .note,.med .card.fold .ft small{color:#b59aa3}
+.med .card .r1{border-top-color:#2c1e24}
+.med .card .ed,.med .card .more{color:#f0587f}
+.med .card .pill{background:#2a1c22;color:#f6e9eb;border-color:#3a2830}
+.med .card.fold{position:relative;overflow:hidden}
+.med .card.fold .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(240,88,127,.12);color:#f0587f}
+.med .card.fold .ic svg{width:20px;height:20px;stroke:#f0587f;fill:none}
+.med .card.fold .chev{color:#f0587f}
+.med .card.fold:after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:#f0587f;opacity:.7}
+.med .grp{display:flex;align-items:center;gap:8px;color:#f0587f}
+.med .grp:before{content:"";width:8px;height:8px;border-radius:50%;background:#f0587f;box-shadow:0 0 8px #f0587f}
+.med .callt{background:#24181d;border-color:#3a2830;color:#f6e9eb}
+.med .callt span{color:#b59aa3}
+.med .callt.sos span{color:#fff;opacity:.9}
+.med .callt.sos{background:linear-gradient(135deg,#ff6b81,#d9364f);color:#fff;animation:sos 2.4s ease-in-out infinite}
+@keyframes sos{0%,100%{box-shadow:0 0 0 0 rgba(240,88,127,.5)}50%{box-shadow:0 0 0 8px rgba(240,88,127,0)}}
+@media (prefers-reduced-motion:reduce){.med .callt.sos{animation:none}}
+.med .st{background:#24181d;border-color:#3a2830}
+.med .st .sn{color:#b59aa3}
+.rhead:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fbf8f1 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#fbf8f1 0) 0 0/16px 12px}
+/* animated pages, readable text */
+.ht span{font-size:13px;font-weight:700}
+.med .card small,.med .card .sub,.med .card .when,.med .card .note,.med .card.fold .ft small,.med .callt span,.med .st .sn{color:#cdb6be}
+.sl-main span{font-size:15px}.slate .sub{font-weight:600}
+.clap{transform-origin:0 100%;animation:clap .9s ease-out .2s both}
+@keyframes clap{0%{transform:rotate(-14deg)}55%{transform:rotate(0)}72%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.tcard{border-radius:22px;overflow:hidden;margin-bottom:16px;background:#0d1117;border:1px solid #30363d;color:#e6edf3;box-shadow:var(--shadow)}
+.tcard .tbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#161b22;border-bottom:1px solid #30363d}
+.tcard .tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}.tcard .tbar i:nth-child(2){background:#ffbd2e}.tcard .tbar i:nth-child(3){background:#27c93f}
+.tcard .tbar span{margin-left:8px;font-size:13px;font-weight:600;color:#b1bac4}
+.tcard .tb{padding:16px 18px 18px}
+.tcard .tk{margin:0;font-size:15px;font-weight:700;color:#7ee787}
+.tcard h2{margin:2px 0 6px;font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:#ffa657}
+.tcard .tt{margin:0 0 14px;font-size:17px;font-weight:700;line-height:1.35}
+.tcard .tt small{font-size:14px;font-weight:600;color:#b1bac4}
+.tcard .snums div{background:#161b22;border:1px solid #30363d;color:#c9d1d9}
+.tcard .snums b{color:#79c0ff}
+.tcard .tc{margin:14px 0 0;font-size:15px;font-weight:500;color:#b1bac4}
+.rhead{position:relative;margin:4px 0 28px;padding:18px 20px 20px;background:#fbf8f1;color:#2a2622;border-radius:6px 6px 0 0;box-shadow:var(--shadow);animation:print .7s ease-out both}
+.rhead .rk{margin:0;padding-bottom:10px;border-bottom:2px dashed #c9c1b3;text-align:center;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6f665c}
+.rhead .rbig{margin:14px 0 0;text-align:center;font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#2f6b55}
+.rhead .rsm{margin:2px 0 14px;text-align:center;font-size:16px;font-weight:700}
+.rln{display:flex;align-items:baseline;gap:8px;margin:8px 0;font-size:16px;font-weight:600}
+.rln i{flex:1;border-bottom:2px dotted #c9c1b3;transform:translateY(-4px)}.rln b{font-weight:800}
+.rhead .rnote{margin:14px 0 0;padding-top:12px;border-top:2px dashed #c9c1b3;text-align:center;font-size:14px;font-weight:500;line-height:1.45;color:#5e564f}
+@keyframes print{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.goal .gb u{animation:grow 1.1s ease-out .3s both}
+@keyframes grow{from{width:0}}
+@media (prefers-reduced-motion:reduce){.clap,.rhead,.goal .gb u,.cur{animation:none}}
 </style>
 </head>
 <body>
@@ -421,18 +492,22 @@ function summary(s){
     const ago=n=>n.days<60?n.days+'d':Math.round(n.days/30.4)+'mo';
     const st=!sf.length?'':!counted.length?'?':low.length?low.length+' low':'Full';
     const td=secTodos(s);
-    const head=nx?`${esc(nx.card)} ${nx.days<=1?inTxt(nx.days).toLowerCase():'in '+inTxt(nx.days)}`:'Nothing coming up';
-    return `<section class="sum"><p class="kick">Still ticking <span class="hb-dot"></span></p><h2>${head}</h2>
-      ${cl||st?`<div class="snums">${cl?`<div><b>${ago(cl)}</b>until Claire</div>`:''}${st?`<div><b>${st}</b>health stock</div>`:''}</div>`:''}
-      ${td.map(x=>`<a class="srow warn" href="${link(s.id,x.ci)}"><b>${esc(x.text)}<small>${esc(x.card)}</small></b><span class="r">›</span></a>`).join('')}</section>`;
+    const tile=(b,l,c)=>`<div class="ht" style="--h:${c}"><b>${b}</b><span>${l}</span></div>`;
+    return `<section class="hbeat"><div class="hb-top"><p class="kick">Still ticking</p><span class="hb-dot"></span></div>
+      <svg class="ecg" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M0 70 H150 L170 70 L185 40 L200 95 L215 15 L235 105 L250 70 H330 L345 60 L360 70 H600"/></svg>
+      <div class="htiles">${nx?tile(nx.days===0?'Today':nx.days===1?'Tmrw':ago(nx),esc(nx.card),'#f08aa6'):''}${cl?tile(ago(cl),'until Claire','#b48cf0'):''}${st?tile(st,'health stock',low.length?'#f2b84b':'#5fc9a8'):''}</div></section>
+      ${td.length?`<section class="sum"><p class="kick">To sort</p>${td.map(x=>`<a class="srow warn" href="${link(s.id,x.ci)}"><b>${esc(x.text)}<small>${esc(x.card)}</small></b><span class="r">›</span></a>`).join('')}</section>`:''}`;
   }
   if(s.id==='study'){
-    const SLINES=['Future you will thank you. Present you wants a nap.','It compiled. Do not touch it.','Recursion: see recursion.','Business Strategy: say "synergy" and leave.','Cloud computing is just someone else’s computer, being slow.','Done is better than perfect. Submitted is better than done.','Read the brief. Then read it again. Then panic.'];
+    const SLINES=['Future you will thank you. Present you wants a nap.','It compiled. Do not touch it.','Recursion: see recursion.','Business Strategy: say "synergy" and leave.','Cloud computing is just someone else’s computer, being slow.','Done is better than perfect. Submitted is better than done.','Read the brief. Then read it again. Then panic.','Your future degree, now loading…'];
     const it=(CV.items||[]).filter(a=>!a.done&&daysTo(a.due)>=0).sort((a,b)=>new Date(a.due)-new Date(b.due));
-    const nx=it[0],dn=nx?daysTo(nx.due):null,wk=it.filter(a=>daysTo(a.due)<=7).length,two=it.filter(a=>daysTo(a.due)<=14).length;
-    const t=new Date(),head=!CV.items?'Nothing synced yet':!nx?'Nothing left to submit':dn===0?'Next one due today':dn===1?'Next one due tomorrow':`Next due in ${dn} days`;
-    return `<section class="sum"><p class="kick">${DAYS[t.getDay()]} ${t.getDate()} ${MON[t.getMonth()]}</p><h2>${head}</h2>
-      ${it.length?`<div class="snums"><div><b>${wk}</b>this week</div><div><b>${two}</b>in 2 weeks</div><div><b>${it.length}</b>left</div></div>`:''}<p class="sline">${esc(SLINES[Math.floor(t/864e5)%SLINES.length])}</p></section>`;
+    const nx=it[0],dn=nx?daysTo(nx.due):null,wk=it.filter(a=>daysTo(a.due)<=7).length,two=it.filter(a=>daysTo(a.due)<=14).length,t=new Date();
+    const big=!CV.items?'Not synced':!nx?'All done':dn===0?'Today':dn===1?'Tomorrow':dn+' days';
+    return `<section class="tcard"><div class="tbar"><i></i><i></i><i></i><span>martina@opit ~/bsc-cs</span></div><div class="tb">
+      <p class="tk">$ next deadline</p><h2>${big}</h2>
+      ${nx?`<p class="tt">${esc(nx.title)}<br><small>${esc(short(nx.course))} · ${DAYS[nx.due.getDay()].slice(0,3)} ${nx.due.getDate()} ${MON[nx.due.getMonth()]}${graded(nx.title)?' · Graded':''}</small></p>`:''}
+      ${it.length?`<div class="snums"><div><b>${wk}</b>this week</div><div><b>${two}</b>in 2 weeks</div><div><b>${it.length}</b>left</div></div>`:''}
+      <p class="tc">// ${esc(SLINES[Math.floor(t/864e5)%SLINES.length])} <span class="cur"></span></p></div></section>`;
   }
   if(s.id==='work'){
     const now=new Date();now.setHours(0,0,0,0);
@@ -441,17 +516,18 @@ function summary(s){
     const LINES=['Nobody will notice the edge. Someone will notice the edge.','Final_v12_FINAL_actualfinal.nk','Render time estimate: yes.','Roto is just colouring in with extra steps.','The client wants it more real, but also more magical.','If it’s green, it’s spill. If it isn’t green, it’s probably also spill.','Ctrl+S. Again. Just in case.','Fix it in post. You are post.','Deadline isn’t a render manager, it’s a lifestyle.','It looked fine on the other monitor.','One small note (forty notes).','Can we just see one more version?','The plate was shot on a phone. Of course it was.','It’s not a bug, it’s a creative choice.'];
     const line=LINES[Math.floor(now/864e5)%LINES.length];
     const days=brk>now?wd(now,brk):0;
+    const big=days?days:fri===0?'FRI':fri,lbl=days?'working days until Christmas off':fri===0?'it’s Friday':fri===1?'day until Friday':'days until Friday';
     const td=secTodos(s);
-    const kick=days?'Until Christmas off':fri===0?'It’s Friday':'Until the weekend',head=days?`${days} working day${days===1?'':'s'}`:fri===0?'Last push':`${fri} day${fri===1?'':'s'}`;
-    return `<section class="sum"><p class="kick">${kick}</p><h2>${head}</h2><p class="sline y">${esc(line)}</p>
-      ${td.map(x=>`<a class="srow warn" href="${link(s.id,x.ci)}"><b>${esc(x.text)}<small>${esc(x.card)}</small></b><span class="r">›</span></a>`).join('')}</section>`;
+    return `<section class="slate"><div class="clap"></div>
+      <div class="sl-main"><b>${big}</b><span>${lbl}</span></div>
+      <p class="sub">${esc(line)}</p></section>${td.length?`<section class="sum"><p class="kick">To sort</p>${td.map(x=>`<a class="srow warn" href="${link(s.id,x.ci)}"><b>${esc(x.text)}<small>${esc(x.card)}</small></b><span class="r">›</span></a>`).join('')}</section>`:''}`;
   }
   if(s.id==='christmas'){
     let fly=null,back=null,pres=null;
     for(const c of s.cards||[])for(const f of c.f||[]){if(/fly home/i.test(f.l))fly=nextDate(f.v);if(/fly back/i.test(f.l))back=nextDate(f.v)}
     const pc=(s.cards||[]).find(c=>/present/i.test(c.t));if(pc){const ch=(pc.f||[]).filter(f=>f.k==='check');pres=[ch.filter(f=>f.v).length,ch.length]}
-    if(fly&&fly.days>=0)return `<section class="sum xsum"><i class="snow"></i><i class="snow s2"></i><p class="kick">Going home for Christmas</p><h2>${fly.days===0?'You fly home today':fly.days===1?'You fly home tomorrow':fly.days+' days until you fly home'}</h2>
-      <div class="snums"><div><b>${fmt(fly.d)}</b>fly home</div>${back?`<div><b>${fmt(back.d)}</b>fly back</div>`:''}${pres?`<div><b>${pres[0]} of ${pres[1]}</b>presents</div>`:''}</div></section>`;
+    if(fly&&fly.days>=0)return `<section class="hero xhero" style="background:linear-gradient(160deg,#b8324a 0%,#8e2340 45%,#1f5a45 100%)"><i class="snow"></i><i class="snow s2"></i><p class="kick">❄ Going home for Christmas ❄</p><div class="big">${fly.days===0?'Today!':fly.days}</div><div class="lbl">${fly.days===0?'you fly home':fly.days===1?'day until you fly home':'days until you fly home'}</div>
+      <div class="stats3"><div><b>${fmt(fly.d)}</b>Fly home</div>${back?`<div><b>${fmt(back.d)}</b>Fly back</div>`:''}${pres?`<div><b>${pres[0]}/${pres[1]}</b>Presents bought</div>`:''}</div></section>`;
   }
   const td=secTodos(s),dt=secDates(s,120);
   if(!td.length&&!dt.length)return '';
@@ -632,12 +708,13 @@ function payWindow(s){
 function moneySum(s){
   const p=s.plan,A=p.accounts||[],sp=A.find(x=>x.spend),{frac,dl}=payWindow(s),W=v=>eur(v*12/52);
   const svc=(s.cards||[]).find(c=>/^savings$/i.test(c.t)),bal=svc&&(svc.f||[]).find(f=>/now/i.test(f.l)),saved=bal?(bal.v.match(/€[\d,]+/)||[''])[0]:'';
-  const kick=dl===0?'Payday today':dl===1?'Payday tomorrow':`${dl} days until payday`;
-  if(!sp)return `<section class="sum"><p class="kick">${kick}</p><h2>${eur(p.spend)} to spend a month</h2></section>`;
+  const when=dl===0?'payday today':dl===1?'payday tomorrow':`${dl} days to payday`;
+  const ln=(l,v)=>`<div class="rln"><span>${l}</span><i></i><b>${v}</b></div>`;
+  if(!sp)return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(p.spend)}</div><p class="rsm">to spend a month</p></section>`;
   const live=Math.max(0,Math.round(sp.spend*(1-frac)/10)*10);
-  return `<section class="sum"><p class="kick">${kick}</p><h2>${eur(live)} should be left</h2>
-    <p class="sline">Check ${esc(sp.n)}. If you’ve spread your spending out since payday, that’s roughly what it should have. More is fine, less means slow down.</p>
-    <div class="snums"><div><b>${W(sp.spend)}</b>a week</div><div><b>${eur(sp.spend)}</b>a month</div>${saved?`<div><b>${saved}</b>saved</div>`:''}</div></section>`;
+  return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(live)}</div><p class="rsm">should be left in ${esc(sp.n)} today</p>
+    ${ln('To spend a week',W(sp.spend))}${ln('To spend a month',eur(sp.spend))}${saved?ln('Saved so far',saved):''}
+    <p class="rnote">If you’ve spread your spending out since payday, that’s roughly what should be there. More is fine, less means slow down.</p></section>`;
 }
 function accountsHtml(s){
   const A=(s.plan||{}).accounts||[];if(!A.length)return '';
@@ -745,7 +822,7 @@ function render(){
   const s=secs.find(x=>x.id===t);
   if(!s){location.hash=secs[0].id;return}
   {const k=decodeURIComponent(location.hash.slice(1)).split('/')[1];if(k!==undefined)OPEN.add(s.id+'/'+k)}
-  const cards=s.cards||[],sv=planView(s);main.className='wrap'+(s.id==='christmas'?' xmas':'');document.body.className='p-'+s.id;
+  const cards=s.cards||[],sv=planView(s);main.className='wrap'+(s.id==='christmas'?' xmas':s.id==='emergency'?' med':'');document.body.className='p-'+s.id;
   main.innerHTML=`<h2 class="pg">${esc(s.title)}</h2>${s.blurb?`<p class="lede">${esc(s.blurb)}</p>`:'<div style="height:12px"></div>'}
     ${s.id==='todo'?weekStrip():summary(sv)}
     ${s.id==='study'?canvasCard(s):''}
