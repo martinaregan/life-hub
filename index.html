@@ -145,6 +145,10 @@ main{padding-top:6px;padding-bottom:110px}
 .goal .gb{height:12px;border-radius:99px;background:var(--soft);margin:10px 0 8px;overflow:hidden}
 .goal .gb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5fc9a8,#2f8f6b)}
 .goal>small{font-size:13px;font-weight:700;color:var(--mute)}
+.goal .gl{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.goal .gl div{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding:3px 0;color:var(--mute)}
+.goal .gl div b{font-weight:800;color:var(--ink)}
+.goal .gl div.gs{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;color:var(--ink)}
 body.p-todo{--accent:#8a6cf0;--accentink:light-dark(#6a4fd0,#b3a0ff);--grad:linear-gradient(135deg,#a891ff 0%,#8a6cf0 55%,#6a4fd0 100%)}
 body.p-money{--accent:#2f9f73;--accentink:light-dark(#1f7a56,#6fd6a8);--grad:linear-gradient(135deg,#5cc79a 0%,#2f9f73 55%,#1f7a56 100%)}
 body.p-emergency{--accent:#e0606f;--accentink:light-dark(#b8404f,#f59aa4);--grad:linear-gradient(135deg,#f08a96 0%,#e0606f 55%,#b8404f 100%)}
@@ -729,7 +733,8 @@ function goalHtml(s){
   const have=num(/now/i),goal=num(/goal/i),k=planCalc(s),pc=goal?Math.min(100,Math.round(have/goal*100)):0,net=k.save+(s.plan.pot||0)-(s.plan.potUse||0);
   const mths=net>0&&goal>have?Math.ceil((goal-have)/net):0,when=new Date();when.setMonth(when.getMonth()+mths);
   const ci=(s.cards||[]).indexOf(c);
-  return `<a class="goal" href="#money/${ci}"><div class="gt"><span>Safety net</span><b>${eur(have)} <small>of ${eur(goal)}</small></b></div><div class="gb"><u style="width:${pc}%"></u></div><small>${goal<=have?'Done. Nice.':mths?`About ${MON[when.getMonth()]} ${when.getFullYear()} at about ${eur(net)} a month, sooner with the calf money`:'Not moving at this budget'}</small></a>`;
+  return `<a class="goal" href="#money/${ci}"><div class="gt"><span>Safety net</span><b>${eur(have)} <small>of ${eur(goal)}</small></b></div><div class="gb"><u style="width:${pc}%"></u></div><small>${goal<=have?'Done. Nice.':mths?`About ${MON[when.getMonth()]} ${when.getFullYear()} at about ${eur(net)} a month`:'Not moving at this budget'}</small>
+    <div class="gl">${[['Pay',s.plan.pay,''],['Rent',k.rent,'−'],['Bills',k.bills,'−'],['Spending',s.plan.spend,'−'],['One-offs from the pot',s.plan.potUse||0,'−']].map(([l,v,sg])=>`<div><span>${l}</span><b>${sg}${eur(v)}</b></div>`).join('')}<div class="gs"><span>Saved a month</span><b>${eur(net)}</b></div></div></a>`;
 }
 function spendHtml(s){
   const p=s.plan,cats=p.cats||{},L=s.spends||[],now=new Date();
