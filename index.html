@@ -56,6 +56,9 @@ main{padding-top:6px;padding-bottom:110px}
 .srow .r{font-weight:800;opacity:.8;white-space:nowrap}
 .srow.warn{background:var(--warn);color:var(--warnink)}
 .srow.warn .r{opacity:1}
+.snums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.snums div{background:var(--darkrow);border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.3;opacity:.95}
+.snums b{display:block;font-size:24px;font-weight:900}
 /* gradient stat card */
 .hero{background:var(--grad);color:#fff;border-radius:28px;padding:20px 18px;margin-bottom:14px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}
@@ -119,25 +122,11 @@ main{padding-top:6px;padding-bottom:110px}
 .callt span{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-top:3px}
 .callt.sos{grid-column:1/-1;background:var(--accent);border-color:transparent;color:var(--onaccent);text-align:center}
 .callt.sos b{font-size:17px}.callt.sos span{color:inherit;opacity:.85}
-.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:-4px 0 16px}
-.ct{border-radius:20px;padding:14px 10px;text-align:center;background:var(--card);border:1px solid var(--line)}
-.ct .ring{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center}
-.ct .ring span{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:20px;font-weight:900;color:var(--k)}
-.ct b{display:block;font-size:14px;font-weight:900}
-.ct small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-top:2px}
 .slate{border-radius:22px;overflow:hidden;margin-bottom:16px;background:#0e0e0e;color:#f2f2f2;box-shadow:var(--shadow);border:1px solid #222}
 .clap{height:26px;background:repeating-linear-gradient(-45deg,#f2f2f2 0 18px,#0e0e0e 18px 36px)}
-.sl-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-bottom:1px solid #2a2a2a}
-.sl-grid div{padding:10px 14px;border-right:1px solid #2a2a2a}.sl-grid div:last-child{border-right:0}
-.sl-grid small,.sl-row small{display:block;font:700 10px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8a8a8a}
-.sl-grid b{display:block;font:800 15px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em}
 .sl-main{padding:22px 16px 18px;text-align:center}
 .sl-main b{display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.02em}
 .sl-main span{display:block;margin-top:6px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#bdbdbd}
-.sl-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2a2a2a}
-.sl-row div{padding:12px 10px;text-align:center;border-right:1px solid #2a2a2a}.sl-row div:last-child{border-right:0}
-.sl-row b{display:block;font-size:18px;font-weight:900}
-.sl-row small{margin-top:3px}
 .slate .sub{margin:0;padding:14px 18px 16px;text-align:center;font-size:15px;font-weight:700;color:#f5d547;background:#000;text-shadow:0 1px 0 #000}
 .xhero{position:relative;overflow:hidden}
 .snow{position:absolute;inset:-100px 0 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 80px 120px,#fff,transparent),radial-gradient(3px 3px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 230px 160px,#fff,transparent),radial-gradient(3px 3px at 300px 20px,#fff,transparent),radial-gradient(2px 2px at 340px 110px,#fff,transparent);background-size:360px 200px;opacity:.75;animation:snow 9s linear infinite}
@@ -166,47 +155,6 @@ main{padding-top:6px;padding-bottom:110px}
 .gift.on .box{background:var(--g)}
 .gift.on .box:before,.gift.on .box:after{background:#f5d547}.gift.on .box i{border-color:#f5d547}
 .gift.on small{color:var(--g)}
-.term{border-radius:18px;overflow:hidden;margin-bottom:16px;background:#0d1117;border:1px solid #30363d;box-shadow:var(--shadow);font:600 14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6edf3}
-.tbar{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#161b22;border-bottom:1px solid #30363d}
-.tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f56}.tbar i:nth-child(2){background:#ffbd2e}.tbar i:nth-child(3){background:#27c93f}
-.tbar span{margin-left:8px;font-size:12px;color:#8b949e}
-.tbody{padding:12px 14px 14px}
-.tbody p{margin:0 0 4px}
-.term .pr{color:#7ee787}.term .out{color:#c9d1d9;margin-bottom:10px}.term .dim{color:#8b949e}.term .g{color:#79c0ff;white-space:pre}
-.term .big2{color:#ffa657;font-size:20px;font-weight:900;margin-right:4px}
-.term .cm{color:#8b949e;font-style:italic;margin:8px 0}
-.cur{display:inline-block;width:9px;height:16px;background:#c9d1d9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.code .card,.code .ct{background:#0d1117;border:1px solid #30363d;color:#e6edf3}
-.code .card h3{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;color:#7ee787}
-.code .card h3:before{content:"> ";color:#8b949e}
-.code .card .ic{display:none}
-.code .card h4{color:#d2a8ff!important;font-family:ui-monospace,Menlo,monospace}
-.code .card h4:before{content:"## "}
-.code .card b{color:#f0f6fc;font-size:16px;line-height:1.35;font-weight:800}
-.code .card small,.code .card .when,.code .card .sub{color:#a9b4c0;font-size:13px}
-.code .card .r1{border-top-color:#21262d}
-.code .card .ed,.code .card .more{color:#79c0ff}
-.code .card .pill{background:#21262d;color:#c9d1d9;border:1px solid #30363d}
-.code .card a{color:#79c0ff}
-.code .card .note{color:#8b949e;border-top-color:#21262d}
-.code .card .note:before{content:"// "}
-.code .ct b{color:#e6edf3}.code .ct small{color:#8b949e}
-.code .ct .ring span{background:#0d1117}
-.code .grp{font-family:ui-monospace,Menlo,monospace;color:#8b949e}
-/* readability pass on the study page */
-.term{font-size:15.5px;line-height:1.6}
-.tbar span{font-size:13px;color:#b1bac4}
-.term .dim,.term .cm{color:#b1bac4}
-.term .g{color:#a5d6ff}
-.code .card small,.code .card .when,.code .card .sub{color:#c9d1d9;font-size:14px}
-.code .card h4{color:#e2c5ff!important;font-size:14px}
-.code .card .note{color:#b1bac4}
-.code .ct b{font-size:15px}
-.code .ct small{color:#c9d1d9;font-size:13px}
-.code .grp{color:#b1bac4}
-.code .asg .dd small,.code .asg .tx small,.code .asg .st{color:#c9d1d9}
-.code .asg .tx b{font-size:16.5px}
 .rcpt{position:relative;margin:4px 0 22px;padding:20px 20px 26px;background:#fbf8f1;color:#2a2622;border-radius:6px 6px 0 0;font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:var(--shadow)}
 .rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#fbf8f1 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,#fbf8f1 0) 0 0/16px 12px}
 .rh{text-align:center;border-bottom:2px dashed #c9c1b3;padding-bottom:12px;margin-bottom:12px}
@@ -505,40 +453,22 @@ function summary(s){
   }
   if(s.id==='study'){
     const it=(CV.items||[]).filter(a=>!a.done&&daysTo(a.due)>=0).sort((a,b)=>new Date(a.due)-new Date(b.due));
-    const nx=it[0],wk=it.filter(a=>daysTo(a.due)<=7).length,two=it.filter(a=>daysTo(a.due)<=14).length;
-    const by={};for(const a of it){const k=SHORT[a.course]||a.course;by[k]=(by[k]||0)+1}
-    const LINES=['Future you will thank you. Present you wants a nap.','SELECT motivation FROM me WHERE coffee > 0;','It compiled. Do not touch it.','Recursion: see recursion.','A database walks into a bar and joins two tables.','Business Strategy: say "synergy" and leave.','There are 10 types of people. You know the rest.','Cloud computing is just someone else’s computer, being slow.','The AI is learning. So, allegedly, are you.','Done is better than perfect. Submitted is better than done.','Read the brief. Then read it again. Then panic.','Your future degree, now loading…'];
-    const now=new Date(),line=LINES[Math.floor(now/864e5)%LINES.length];
-    const dn=nx?daysTo(nx.due):null;
-    const bar=n=>{const w=Math.min(10,n);return '['+'#'.repeat(w)+'.'.repeat(10-w)+']'};
-    return `<section class="term"><div class="tbar"><i></i><i></i><i></i><span>martina@opit: ~/bsc-cs</span></div><div class="tbody">
-      <p><span class="pr">$</span> ./next_deadline</p>
-      <p class="out">${nx?`<b class="big2">${dn===0?'TODAY':dn===1?'1 day':dn+' days'}</b> ${esc(nx.title)} <span class="dim">(${esc(SHORT[nx.course]||nx.course)})</span>`:'<b class="big2">0</b> nothing due, go outside'}</p>
-      <p><span class="pr">$</span> git status</p>
-      <p class="out"><span class="g">this week</span>    ${bar(wk)} ${wk}<br><span class="g">next 2 weeks</span> ${bar(two)} ${two}<br><span class="g">total left</span>   ${bar(it.length)} ${it.length}</p>
-      <p class="cm">// ${esc(line)}</p>
-      <p><span class="pr">$</span> <span class="cur"></span></p></div></section>${Object.keys(by).length?`<div class="ctiles">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,n],i)=>{const first=it.find(a=>(SHORT[a.course]||a.course)===k),d=daysTo(first.due),col=['#4f6fd8','#2f8f9d','#9a5ce0','#e0806a','#d4748f'][i%5],deg=Math.max(8,Math.min(360,Math.round(360*(1-d/30))));return `<div class="ct" style="--k:${col}"><div class="ring" style="background:conic-gradient(var(--k) ${deg}deg,color-mix(in srgb,var(--k) 18%,transparent) 0)"><span>${n}</span></div><b>${esc(k)}</b><small>next in ${d===0?'today':d+' day'+(d===1?'':'s')}</small></div>`}).join('')}</div>`:''}`;
+    const nx=it[0],dn=nx?daysTo(nx.due):null,wk=it.filter(a=>daysTo(a.due)<=7).length,two=it.filter(a=>daysTo(a.due)<=14).length;
+    const t=new Date(),head=!CV.items?'Nothing synced yet':!nx?'Nothing left to submit':dn===0?'Next one due today':dn===1?'Next one due tomorrow':`Next due in ${dn} days`;
+    return `<section class="sum"><p class="kick">${DAYS[t.getDay()]} ${t.getDate()} ${MON[t.getMonth()]}</p><h2>${head}</h2>
+      ${it.length?`<div class="snums"><div><b>${wk}</b>this week</div><div><b>${two}</b>in 2 weeks</div><div><b>${it.length}</b>left</div></div>`:''}</section>`;
   }
   if(s.id==='work'){
     const now=new Date();now.setHours(0,0,0,0);
     const wd=(a,b)=>{let n=0;const d=new Date(a);while(d<b){const w=d.getDay();if(w&&w<6)n++;d.setDate(d.getDate()+1)}return n};
     const brk=new Date(2026,11,19),fri=(5-now.getDay()+7)%7;
-    const st=new Date(2023,9,1),mo=(now.getFullYear()-st.getFullYear())*12+now.getMonth()-st.getMonth();
-    const hp=new Date(now.getFullYear()+(now.getMonth()>4?1:0),4,31),hpm=Math.max(0,Math.round((hp-now)/2629800000));
     const LINES=['Nobody will notice the edge. Someone will notice the edge.','Final_v12_FINAL_actualfinal.nk','Render time estimate: yes.','Roto is just colouring in with extra steps.','The client wants it more real, but also more magical.','If it’s green, it’s spill. If it isn’t green, it’s probably also spill.','Ctrl+S. Again. Just in case.','Fix it in post. You are post.','Deadline isn’t a render manager, it’s a lifestyle.','It looked fine on the other monitor.','One small note (forty notes).','Can we just see one more version?','The plate was shot on a phone. Of course it was.','It’s not a bug, it’s a creative choice.'];
     const line=LINES[Math.floor(now/864e5)%LINES.length];
     const days=brk>now?wd(now,brk):0;
-    const big=days?days:fri===0?'Friday!':fri,lbl=days?'working days until Christmas off':fri===0?'it’s Friday':'days until Friday';
+    const big=days?days:fri===0?'FRI':fri,lbl=days?'working days until Christmas off':fri===0?'it’s Friday':fri===1?'day until Friday':'days until Friday';
     const td=secTodos(s);
-    const wkS=new Date(now);wkS.setDate(now.getDate()-((now.getDay()+6)%7));wkS.setHours(9,0,0,0);
-    const t=new Date(),wkE=new Date(wkS);wkE.setDate(wkS.getDate()+4);wkE.setHours(18,0,0,0);
-    let pc=Math.round(Math.max(0,Math.min(1,(t-wkS)/(wkE-wkS)))*100);const fr=1001+Math.round(pc*0.99);
-    const node=(cls,name,val,lab)=>`<div class="nk ${cls}"><span class="nn">${name}</span><b>${val}</b><small>${lab}</small></div>`;
-    const wk=Math.ceil(((now-new Date(now.getFullYear(),0,1))/864e5+1)/7);
     return `<section class="slate"><div class="clap"></div>
-      <div class="sl-grid"><div><small>PROD</small><b>STORM POST</b></div><div><small>SCENE</small><b>WEEK ${wk}</b></div><div><small>TAKE</small><b>${DAYS[now.getDay()].slice(0,3).toUpperCase()}</b></div></div>
-      <div class="sl-main"><b>${days?days:fri===0?'FRI':fri}</b><span>${days?'working days until Christmas off':fri===0?'it’s Friday':'days until Friday'}</span></div>
-      <div class="sl-row"><div><b>${fri===0?'Today':fri===1?'Tmrw':fri+'d'}</b><small>to Friday</small></div><div><b>${Math.floor(mo/12)}y ${mo%12}m</b><small>at Storm</small></div><div><b>${hpm}mo</b><small>holiday pay</small></div></div>
+      <div class="sl-main"><b>${big}</b><span>${lbl}</span></div>
       <p class="sub">${esc(line)}</p></section>${td.length?`<section class="sum"><p class="kick">To sort</p>${td.map(x=>`<a class="srow warn" href="${link(s.id,x.ci)}"><b>${esc(x.text)}<small>${esc(x.card)}</small></b><span class="r">›</span></a>`).join('')}</section>`:''}`;
   }
   if(s.id==='christmas'){
@@ -832,7 +762,7 @@ function render(){
   const s=secs.find(x=>x.id===t);
   if(!s){location.hash=secs[0].id;return}
   {const k=decodeURIComponent(location.hash.slice(1)).split('/')[1];if(k!==undefined)OPEN.add(s.id+'/'+k)}
-  const cards=s.cards||[],sv=planView(s);main.className='wrap'+(s.id==='christmas'?' xmas':s.id==='study'?' code':s.id==='emergency'?' med':'');document.body.className='p-'+s.id;
+  const cards=s.cards||[],sv=planView(s);main.className='wrap'+(s.id==='christmas'?' xmas':s.id==='emergency'?' med':'');document.body.className='p-'+s.id;
   main.innerHTML=`<h2 class="pg">${esc(s.title)}</h2>${s.blurb?`<p class="lede">${esc(s.blurb)}</p>`:'<div style="height:12px"></div>'}
     ${s.id==='todo'?weekStrip():s.layout&&JSON.stringify(s.layout).includes('receipt')?'':summary(sv)}
     ${s.id==='study'?canvasCard(s):''}
