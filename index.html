@@ -180,6 +180,9 @@ body.p-christmas{--accent:#b8324a;--accentink:light-dark(#8e2340,#ec8a8f);--grad
 .ow-top .pos b,.ow-r em.pos{color:#2f9f73}.ow-top .neg b,.ow-r em.neg{color:#e0606f}
 .owf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
 .owf input,.owf select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.owf label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0}.owf label input{width:100%;box-sizing:border-box;min-height:46px;-webkit-appearance:none;appearance:none}
+.sick-t{width:100%;min-height:46px;margin-bottom:10px}.sick-t:disabled{opacity:.6}
+.sick-d{border-top:1px solid var(--line)}.sick-d summary{padding:12px 0;font-weight:700;font-size:15px;cursor:pointer}
 .owf select,.owf input[name=n],.owf button{grid-column:1/-1}
 .ow-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .ow-r b{flex:1;font-size:15px;font-weight:800;min-width:0}.ow-r b small{display:block;font-size:12px;color:var(--mute)}
@@ -773,6 +776,24 @@ function owesHtml(s){
     ${me.length?`<h4 class="sp-h">You owe</h4>${me.map(row).join('')}`:''}
 </details>`;
 }
+/* ---- sick days (Work page): list of {a:first day, b:last day, n:note}, counted in Mon to Fri days ---- */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayAt=v=>new Date(v+'T12:00:00');
+function sickSet(L){const o=new Set();for(const x of L){const d=dayAt(x.a),e=dayAt(x.b||x.a);for(let i=0;d<=e&&i<800;i++){const w=d.getDay();if(w&&w<6)o.add(ymd(d));d.setDate(d.getDate()+1)}}return o}
+function sickHtml(s){
+  const L=(s.sick||[]).map((x,i)=>({...x,i})).sort((x,y)=>y.a.localeCompare(x.a)),t=new Date(),yr=String(t.getFullYear()),td=ymd(t);
+  const all=[...sickSet(L)],ya=new Date(t);ya.setFullYear(ya.getFullYear()-1);const from=ymd(ya);
+  const inY=y=>all.filter(d=>d.slice(0,4)===y).length,dys=n=>n+(n===1?' day':' days');
+  const row=x=>{const a=dayAt(x.a),b=dayAt(x.b||x.a),n=sickSet([x]).size;return `<div class="ow-r"><b>${x.b&&x.b!==x.a?`${fmt(a)} to ${fmt(b)}`:`${DAYS[a.getDay()].slice(0,3)} ${fmt(a)}`}${x.n?`<small>${esc(x.n)}</small>`:''}</b><em>${dys(n)}</em><button class="pill del" data-act="sickrm" data-i="${x.i}" aria-label="Remove">×</button></div>`};
+  const cur=L.filter(x=>(x.b||x.a).slice(0,4)===yr),old=L.filter(x=>(x.b||x.a).slice(0,4)!==yr),w=t.getDay(),on=all.includes(td);
+  return `<section class="card" style="--c:${esc(s.color)}"><div class="ch"><span class="ic">${icon('emergency')}</span><h3>Sick days</h3></div>
+    <div class="ow-top"><div><b>${inY(yr)}</b><small>${inY(yr)===1?'day':'days'} in ${yr}</small></div><div><b>${all.filter(d=>d>from&&d<=td).length}</b><small>in the last 12 months</small></div></div>
+    ${w&&w<6?`<button class="pill go sick-t" data-act="sicktoday" ${on?'disabled':''}>${on?'Logged for today':'I’m off sick today'}</button>`:''}
+    ${s.sickCall?`<a class="pill sick-t" href="tel:${esc(s.sickCall.p.replace(/[^+\d]/g,''))}">Ring ${esc(s.sickCall.n)}${s.sickCall.by?' before '+esc(s.sickCall.by):''}</a>`:''}
+    ${cur.map(row).join('')}
+    ${old.length?`<details class="sick-d"><summary>Earlier years</summary>${old.map(row).join('')}</details>`:''}
+    <details class="sick-d"><summary>Add other days</summary><form class="owf" data-sick="1"><label>First day<input type="date" name="a" max="${td}" required></label><label>Last day<input type="date" name="b"></label><input name="n" placeholder="Note (optional)" autocomplete="off" aria-label="Note"><button class="pill go" type="submit">Add</button></form><p class="note">Leave the last day empty if it was just one day. Weekends aren’t counted.</p></details></section>`;
+}
 function planCalc(s){
   const p=s.plan,bc=(s.charts||[]).find(c=>/monthly bills/i.test(c.t));
   const bills=bc?bc.items.reduce((a,x)=>a+(+x.v||0),0):(+p.bills||0);
@@ -838,6 +859,7 @@ function render(){
   main.innerHTML=`<h2 class="pg">${esc(s.title)}</h2>${s.blurb?`<p class="lede">${esc(s.blurb)}</p>`:'<div style="height:12px"></div>'}
     ${s.id==='todo'?weekStrip():summary(sv)}
     ${s.id==='study'?canvasCard(s):''}
+    ${s.id==='work'?sickHtml(s):''}
     ${s.layout?layoutHtml(s,sv):planHtml(s)}
     ${s.layout?'':s.charts&&s.charts.length?cards.map((c,ci)=>c.open?card(s,c,ci):'').join(''):''}
     ${s.layout?'':(sv.charts||[]).map(chartHtml).join('')}
@@ -935,6 +957,13 @@ main.addEventListener('click',async e=>{
     if(!(await save(s,cards)))toast('Couldn’t save that tick');
     return}
   if(a==='clear'){const [s,c]=b.dataset.k.split('/');const cards=JSON.parse(JSON.stringify(S.secs[s].cards));cards[+c].f=cards[+c].f.filter(f=>!(f.k==='check'&&f.v));S.secs[s].cards=cards;render();await save(s,cards);return}
+  if(a==='sicktoday'||a==='sickrm'){
+    const sid=tab(),sec=S.secs[sid],before=sec.sick||[],L=before.map(x=>({...x}));
+    if(a==='sickrm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Remove?';return}L.splice(+b.dataset.i,1)}
+    else{const t=new Date(),d=ymd(t);if(sickSet(L).has(d))return;
+      const pv=new Date(t);do pv.setDate(pv.getDate()-1);while(pv.getDay()%6===0);
+      const run=L.find(x=>(x.b||x.a)>=ymd(pv)&&(x.b||x.a)<d);if(run)run.b=d;else L.push({a:d,b:d,n:''})}
+    sec.sick=L;render();if(!(await save(sid,sec.cards,{sick:L}))){sec.sick=before;render()}return}
   if(a==='owerm'){const sec=S.secs[tab()];const L=(sec.owes||[]).slice();L.splice(+b.dataset.i,1);sec.owes=L;render();await save(tab(),sec.cards,{owes:L});return}
   if(a==='sprm'){const sec=S.secs[tab()];const L=(sec.spends||[]).slice();L.splice(+b.dataset.i,1);sec.spends=L;render();await save(tab(),sec.cards,{spends:L});return}
   if(a==='more'||a==='less'){const k=b.dataset.k;if(a==='more')OPEN.add(k);else OPEN.delete(k);render();return}
@@ -962,6 +991,12 @@ main.addEventListener('click',async e=>{
     }else{b.dataset.sure=1;b.textContent='Tap again to delete'}
   }
 });
+main.addEventListener('submit',async e=>{const f=e.target.closest('[data-sick]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+  let a=f.a.value,b=f.b.value||a;if(!a)return;if(b<a)[a,b]=[b,a];
+  const sid=tab(),sec=S.secs[sid],before=sec.sick||[],nw=sickSet([{a,b}]),had=sickSet(before);
+  if(!nw.size){toast('That’s a weekend, so there’s nothing to count');return}
+  if([...nw].every(d=>had.has(d))){toast('You’ve already logged that');return}
+  const L=before.concat([{a,b,n:f.n.value.trim()}]);sec.sick=L;render();if(!(await save(sid,sec.cards,{sick:L}))){sec.sick=before;render()}});
 main.addEventListener('submit',async e=>{const f=e.target.closest('[data-owe]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();const a=Math.round(parseFloat(f.a.value)*100)/100,who=f.who.value.trim();if(!(a>0)||!who)return;const sec=S.secs[tab()],t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');const L=(sec.owes||[]).concat([{d,a,who,dir:f.dir.value,n:f.n.value.trim()}]);sec.owes=L;render();await save(tab(),sec.cards,{owes:L})});
 main.addEventListener('submit',async e=>{const f=e.target.closest('[data-spend]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();const a=Math.round(parseFloat(f.a.value)*100)/100;if(!(a>0))return;const sec=S.secs[tab()],t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');const L=(sec.spends||[]).concat([{d,a,c:f.c.value,n:f.n.value.trim()}]);sec.spends=L;render();await save(tab(),sec.cards,{spends:L})});
 main.addEventListener('submit',async e=>{
