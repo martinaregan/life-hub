@@ -707,14 +707,21 @@ function receiptHtml(s){
 function payWindow(s){
   const pd=+(s.plan.payday||25),t=new Date();t.setHours(0,0,0,0);
   const last=new Date(t.getFullYear(),t.getMonth()-(t.getDate()<pd?1:0),pd),next=new Date(last.getFullYear(),last.getMonth()+1,pd);
+  /* plan.now: a payday that came early or a month with its own spending money. Runs from "paid" to "to", then the normal plan takes over */
+  const N=s.plan.now,at=v=>new Date(v+'T00:00:00');
+  if(N&&t>=at(N.paid)&&t<at(N.to)){const st=at(N.start||N.paid),en=at(N.to);return {pd,now:N,frac:Math.max(0,(t-st)/(en-st)),dl:Math.round((en-t)/864e5),wks:(en-st)/6048e5,early:t<st}}
   return {pd,frac:(t-last)/(next-last),dl:Math.round((next-t)/864e5)};
 }
 function moneySum(s){
-  const p=s.plan,A=p.accounts||[],sp=A.find(x=>x.spend),{frac,dl}=payWindow(s),W=v=>eur(v*12/52);
+  const p=s.plan,A=p.accounts||[],sp=A.find(x=>x.spend),{frac,dl,now:N,wks,early}=payWindow(s),W=v=>eur(v*12/52);
   const svc=(s.cards||[]).find(c=>/^savings$/i.test(c.t)),bal=svc&&(svc.f||[]).find(f=>/now/i.test(f.l)),saved=bal?(bal.v.match(/€[\d,]+/)||[''])[0]:'';
   const when=dl===0?'payday today':dl===1?'payday tomorrow':`${dl} days to payday`;
   const ln=(l,v)=>`<div class="rln"><span>${l}</span><i></i><b>${v}</b></div>`;
   if(!sp)return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(p.spend)}</div><p class="rsm">to spend a month</p></section>`;
+  if(N){const lv=frac?Math.max(0,Math.round(N.spend*(1-frac)/10)*10):Math.round(N.spend);
+    return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(lv)}</div><p class="rsm">should be left in ${esc(sp.n)} today</p>
+    ${early&&N.cash?ln(esc(N.cashLabel||'Cash to use first'),eur(N.cash)):''}${ln(esc(N.weekLabel||'To spend a week'),eur(N.spend/wks))}${saved?ln('Saved so far',saved):''}
+    <p class="rnote">${esc(early&&N.note||'If you’ve spread your spending out, that’s roughly what should be there. More is fine, less means slow down.')}</p></section>`}
   const live=Math.max(0,Math.round(sp.spend*(1-frac)/10)*10);
   return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(live)}</div><p class="rsm">should be left in ${esc(sp.n)} today</p>
     ${ln('To spend a week',W(sp.spend))}${ln('To spend a month',eur(sp.spend))}${saved?ln('Saved so far',saved):''}
@@ -725,7 +732,7 @@ function accountsHtml(s){
   const {pd}=payWindow(s),tot=A.reduce((a,x)=>a+(+x.in||0),0);
   return `<section class="card" style="--c:${esc(s.color)}"><div class="ch"><span class="ic">${icon(s.id)}</span><h3>On payday</h3></div>
     <p class="sub">${eur(tot)} gets split up on the ${pd}th. Tap one for the details.</p>
-    <div class="accs">${A.map(x=>`<details class="acc"><summary><span><b>${esc(x.n)}</b>${x.w?`<small>${esc(x.w)}</small>`:''}</span><em>${eur(+x.in||0)}</em></summary>${x.keep?`<p class="ak">${esc(x.kl||'Keep in it')}: <b>${esc(x.keep)}</b></p>`:''}${x.p?`<p>${esc(x.p)}</p>`:''}</details>`).join('')}</div></section>`;
+    <div class="accs">${A.map(x=>`<details class="acc"><summary><span><b>${esc(x.n)}</b>${x.w?`<small>${esc(x.w)}</small>`:''}</span><em>${eur(+x.in||0)}</em></summary>${x.keep?`<p class="ak">${esc(x.kl||'Keep in it')}: <b>${esc(x.keep)}</b></p>`:''}${x.now?`<p class="ak">${esc(x.nowl||'Last checked')}: <b>${esc(x.now)}</b></p>`:''}${x.p?`<p>${esc(x.p)}</p>`:''}</details>`).join('')}</div></section>`;
 }
 function goalHtml(s){
   const c=(s.cards||[]).find(c=>/^savings$/i.test(c.t));if(!c)return '';
