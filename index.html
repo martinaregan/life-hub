@@ -181,7 +181,7 @@ body.p-christmas{--accent:#b8324a;--accentink:light-dark(#8e2340,#ec8a8f);--grad
 .owf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
 .owf input,.owf select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .owf label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0}.owf label input{width:100%;box-sizing:border-box;min-height:46px;-webkit-appearance:none;appearance:none}
-.sick-t{width:100%;min-height:46px;margin-bottom:10px}.sick-t:disabled{opacity:.6}
+.sick-t{width:100%;min-height:46px;margin-bottom:10px}.sick-t:disabled{opacity:.6}a.sick-t{padding:8px 14px;box-sizing:border-box}.sick-t small{display:block;font-size:15px;font-weight:700;color:var(--mute)}
 .sick-d{border-top:1px solid var(--line)}.sick-d summary{padding:12px 0;font-weight:700;font-size:15px;cursor:pointer}
 .owf select,.owf input[name=n],.owf button{grid-column:1/-1}
 .ow-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
@@ -789,7 +789,7 @@ function sickHtml(s){
   return `<section class="card" style="--c:${esc(s.color)}"><div class="ch"><span class="ic">${icon('emergency')}</span><h3>Sick days</h3></div>
     <div class="ow-top"><div><b>${inY(yr)}</b><small>${inY(yr)===1?'day':'days'} in ${yr}</small></div><div><b>${all.filter(d=>d>from&&d<=td).length}</b><small>in the last 12 months</small></div></div>
     ${w&&w<6?`<button class="pill go sick-t" data-act="sicktoday" ${on?'disabled':''}>${on?'Logged for today':'I’m off sick today'}</button>`:''}
-    ${s.sickCall?`<a class="pill sick-t" href="tel:${esc(s.sickCall.p.replace(/[^+\d]/g,''))}">Ring ${esc(s.sickCall.n)}${s.sickCall.by?' before '+esc(s.sickCall.by):''}</a>`:''}
+    ${s.sickCall?`<a class="pill sick-t" href="tel:${esc(s.sickCall.p.replace(/[^+\d]/g,''))}">Ring ${esc(s.sickCall.n)}${s.sickCall.by?' before '+esc(s.sickCall.by):''}<small>${esc(s.sickCall.p)}</small></a>`:''}
     ${cur.map(row).join('')}
     ${old.length?`<details class="sick-d"><summary>Earlier years</summary>${old.map(row).join('')}</details>`:''}
     <details class="sick-d"><summary>Add other days</summary><form class="owf" data-sick="1"><label>First day<input type="date" name="a" max="${td}" required></label><label>Last day<input type="date" name="b"></label><input name="n" placeholder="Note (optional)" autocomplete="off" aria-label="Note"><button class="pill go" type="submit">Add</button></form><p class="note">Leave the last day empty if it was just one day. Weekends aren’t counted.</p></details></section>`;
