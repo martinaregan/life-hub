@@ -138,17 +138,8 @@ main{padding-top:6px;padding-bottom:110px}
 .gift.on .box{background:var(--g)}
 .gift.on .box:before,.gift.on .box:after{background:#f5d547}.gift.on .box i{border-color:#f5d547}
 .gift.on small{color:var(--g)}
-.goal{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:16px}
-.goal .gt{display:flex;justify-content:space-between;align-items:baseline}
-.goal .gt span{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.goal .gt b{font-size:22px;font-weight:900}.goal .gt small{font-size:14px;color:var(--mute)}
 .goal .gb{height:12px;border-radius:99px;background:var(--soft);margin:10px 0 8px;overflow:hidden}
 .goal .gb u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5fc9a8,#2f8f6b)}
-.goal>small{font-size:13px;font-weight:700;color:var(--mute)}
-.goal .gl{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
-.goal .gl div{display:flex;justify-content:space-between;font-size:15px;font-weight:600;padding:3px 0;color:var(--mute)}
-.goal .gl div b{font-weight:800;color:var(--ink)}
-.goal .gl div.gs{border-top:1px solid var(--line);margin-top:4px;padding-top:7px;color:var(--ink)}
 body.p-todo{--accent:#8a6cf0;--accentink:light-dark(#6a4fd0,#b3a0ff);--grad:linear-gradient(135deg,#a891ff 0%,#8a6cf0 55%,#6a4fd0 100%)}
 body.p-money{--accent:#2f9f73;--accentink:light-dark(#1f7a56,#6fd6a8);--grad:linear-gradient(135deg,#5cc79a 0%,#2f9f73 55%,#1f7a56 100%)}
 body.p-emergency{--accent:#e0606f;--accentink:light-dark(#b8404f,#f59aa4);--grad:linear-gradient(135deg,#f08a96 0%,#e0606f 55%,#b8404f 100%)}
@@ -326,18 +317,17 @@ nav.tabs{flex:none;position:relative;z-index:30;background:var(--card);border-to
 .goal>small{font-size:14px}
 .ow-r b{font-weight:700}
 /* money: accounts, one line each, details on tap */
-.accs{margin-top:4px}
-.acc{border-top:1px solid var(--line)}.acc:first-child{border-top:0}
-.acc summary{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;list-style:none}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary span{flex:1;min-width:0}
-.acc summary b{display:block;font-size:17px;font-weight:700;line-height:1.3}
-.acc summary small{display:block;font-size:14px;font-weight:500;color:var(--mute);line-height:1.35}
-.acc summary em{font-style:normal;font-size:17px;font-weight:800;white-space:nowrap}
-.acc summary:after{content:"›";font-size:22px;color:var(--mute);line-height:1;transition:transform .15s}
-.acc[open] summary:after{transform:rotate(90deg)}
-.acc p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--mute);white-space:pre-line}
-.acc p.ak{color:var(--ink)}
+.mh{margin:0 0 6px;font-size:19px;font-weight:800}
+.goal{padding-bottom:16px}.goal .gn{margin:0;font-size:16px;color:var(--mute)}.goal .gn b{font-size:26px;font-weight:800;color:var(--ink)}
+.md{border-top:1px solid var(--line)}.mlist .md:first-child,.mh+.md{border-top:0}
+.md>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 0;cursor:pointer;list-style:none}.md>summary::-webkit-details-marker{display:none}
+.md>summary b{flex:1;font-size:17px;font-weight:700;line-height:1.3}.md>summary b small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.md>summary em{font-style:normal;font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}.acct>summary em{font-size:18px;font-weight:800;color:var(--ink)}
+.md>summary:after{content:"›";font-size:22px;color:var(--mute);line-height:1;transition:transform .15s}.md[open]>summary:after{transform:rotate(90deg)}
+.mdb{padding:0 0 16px}.mdb>p{margin:0 0 12px;font-size:16px;line-height:1.5}.mdb .at{font-size:14px;color:var(--mute)}
+.mr{display:flex;align-items:baseline;gap:12px;padding:8px 0;font-size:16px}.mr span{flex:1}.mr small{display:block;font-size:14px;color:var(--mute)}.mr b{font-weight:700;white-space:nowrap}
+.balf{display:flex;gap:8px;margin-bottom:8px}.balf input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.balf .pill{min-height:46px}
+.mlist{padding:4px 18px}.mlist .owes{background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0}.mlist .owes .ic{display:none}.mlist .owes .ow-sum{min-height:54px;font-size:17px}.mlist .owes .ow-sum b{font-weight:700}.mlist .owes .ow-sum:after{content:"›";font-size:22px;transition:transform .15s}.mlist .owes[open] .ow-sum:after{content:"›";transform:rotate(90deg)}.mlist .owes .ow-sum small{font-size:15px;font-weight:600}
 
 .hbeat{position:relative;border-radius:28px;padding:20px 20px 18px;margin-bottom:16px;background:#1d1418;color:#fff;overflow:hidden;box-shadow:var(--shadow)}
 .hb-top{display:flex;align-items:center;justify-content:space-between}
@@ -676,16 +666,15 @@ const PAL=['#d4748f','#8c7a9e','#e8a7b9','#b4526f','#c9b8a8','#6f9a8a','#e0a46a'
 const eur=v=>'€'+Math.round(v).toLocaleString('en-GB');
 
 function layoutHtml(s,sv){
+  if(s.id==='money'&&s.plan)return moneyPage(s);
   const cards=s.cards||[],used=new Set(),ch=sv.charts||[];let h='';
   for(const g of s.layout){
     let inner='';
     for(const it of g.items||[]){
       if(it==='plan'){inner+=planHtml(s);continue}
       if(it==='receipt'){inner+=receiptHtml(s);continue}
-      if(it==='goal'){inner+=goalHtml(s);continue}
       if(it==='spend'){inner+=spendHtml(s);continue}
       if(it==='owes'){inner+=owesHtml(s);continue}
-      if(it==='accounts'){inner+=accountsHtml(s);continue}
       if(it==='budget'){const p=s.plan||{};inner+=chartHtml({t:'Spending budget',s:`What the ${eur(p.spend||0)} a month is split into`,type:'bars',total:true,fold:true,items:Object.entries(p.cats||{}).map(([l,v])=>({l,v}))});continue}
       const [k,...r]=it.split(':'),t=r.join(':');
       if(k==='card'){const ci=cards.findIndex(c=>c.t===t);if(ci>=0){used.add(ci);inner+=card(s,cards[ci],ci)}}
@@ -722,29 +711,37 @@ function moneySum(s){
   const ln=(l,v)=>`<div class="rln"><span>${l}</span><i></i><b>${v}</b></div>`;
   if(!sp)return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(p.spend)}</div><p class="rsm">to spend a month</p></section>`;
   if(N){const lv=frac?Math.max(0,Math.round(N.spend*(1-frac)/10)*10):Math.round(N.spend);
-    return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(lv)}</div><p class="rsm">should be left in ${esc(sp.n)} today</p>
-    ${early&&N.cash?ln(esc(N.cashLabel||'Cash to use first'),eur(N.cash)):''}${ln(esc(N.weekLabel||'To spend a week'),eur(N.spend/wks))}${saved?ln('Saved so far',saved):''}
-    <p class="rnote">${esc(early&&N.note||'If you’ve spread your spending out, that’s roughly what should be there. More is fine, less means slow down.')}</p></section>`}
+    return `<section class="rhead"><p class="rk">${when}</p><div class="rbig">${eur(lv)}</div><p class="rsm">should be left to spend today</p>
+    ${early&&N.cash?ln(esc(N.cashLabel||'Cash to use first'),eur(N.cash)):''}${ln(esc(N.weekLabel||'To spend a week'),eur(N.spend/wks))}</section>`}
   const live=Math.max(0,Math.round(sp.spend*(1-frac)/10)*10);
-  return `<section class="rhead"><p class="rk">Payday receipt · ${when}</p><div class="rbig">${eur(live)}</div><p class="rsm">should be left in ${esc(sp.n)} today</p>
-    ${ln('To spend a week',W(sp.spend))}${ln('To spend a month',eur(sp.spend))}${saved?ln('Saved so far',saved):''}
-    <p class="rnote">If you’ve spread your spending out since payday, that’s roughly what should be there. More is fine, less means slow down.</p></section>`;
+  return `<section class="rhead"><p class="rk">${when}</p><div class="rbig">${eur(live)}</div><p class="rsm">should be left to spend today</p>
+    ${ln('To spend a week',W(sp.spend))}</section>`;
 }
-function accountsHtml(s){
-  const A=(s.plan||{}).accounts||[];if(!A.length)return '';
-  const {pd}=payWindow(s),tot=A.reduce((a,x)=>a+(+x.in||0),0);
-  return `<section class="card" style="--c:${esc(s.color)}"><div class="ch"><span class="ic">${icon(s.id)}</span><h3>On payday</h3></div>
-    <p class="sub">${eur(tot)} gets split up on the ${pd}th. Tap one for the details.</p>
-    <div class="accs">${A.map(x=>`<details class="acc"><summary><span><b>${esc(x.n)}</b>${x.w?`<small>${esc(x.w)}</small>`:''}</span><em>${eur(+x.in||0)}</em></summary>${x.keep?`<p class="ak">${esc(x.kl||'Keep in it')}: <b>${esc(x.keep)}</b></p>`:''}${x.now?`<p class="ak">${esc(x.nowl||'Last checked')}: <b>${esc(x.now)}</b></p>`:''}${x.p?`<p>${esc(x.p)}</p>`:''}</details>`).join('')}</div></section>`;
+/* ---- Money page: receipt, accounts, savings, then everything else as drop-downs ---- */
+const e2=v=>'€'+(+v).toLocaleString('en-GB',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const isoFmt=v=>fmt(new Date(v+'T12:00:00'));
+function drop(key,title,side,inner,id){return `<details class="md" data-ok="${esc(key)}"${id?` id="${id}"`:''} ${OPEN.has(key)?'open':''}><summary><b>${esc(title)}</b><em>${side||''}</em></summary><div class="mdb">${inner}</div></details>`}
+const mrow=(l,v,sm)=>`<div class="mr"><span>${esc(l)}${sm?`<small>${esc(sm)}</small>`:''}</span><b>${v}</b></div>`;
+function cardDrop(s,re,title,side){
+  const ci=(s.cards||[]).findIndex(c=>re.test(c.t));if(ci<0)return '';const c=s.cards[ci],ed=S.edit&&S.edit.s===s.id&&S.edit.c===ci,key=s.id+'/'+ci;if(ed)OPEN.add(key);
+  const rows=(c.f||[]).map((f,fi)=>({f,fi})).filter(x=>x.f.v);
+  return drop(key,title||c.t,side,ed?editForm(s,S.edit.draft):`<div class="rows">${rows.map(({f,fi})=>`<div class="r1">${val(f,ci,fi,s.id)}</div>`).join('')}</div>${c.n?`<p class="note">${esc(c.n)}</p>`:''}<button class="pill" data-act="edit" data-s="${s.id}" data-c="${ci}">Edit</button>`,`c-${s.id}-${ci}`);
 }
-function goalHtml(s){
-  const c=(s.cards||[]).find(c=>/^savings$/i.test(c.t));if(!c)return '';
-  const num=re=>{const f=(c.f||[]).find(f=>re.test(f.l));return f?+(f.v.match(/€([\d,]+)/)||[,'0'])[1].replace(/,/g,''):0};
-  const have=num(/now/i),goal=num(/goal/i),k=planCalc(s),pc=goal?Math.min(100,Math.round(have/goal*100)):0,net=k.save+(s.plan.pot||0)-(s.plan.potUse||0);
-  const mths=net>0&&goal>have?Math.ceil((goal-have)/net):0,when=new Date();when.setMonth(when.getMonth()+mths);
-  const ci=(s.cards||[]).indexOf(c);
-  return `<a class="goal" href="#money/${ci}"><div class="gt"><span>Safety net</span><b>${eur(have)} <small>of ${eur(goal)}</small></b></div><div class="gb"><u style="width:${pc}%"></u></div><small>${goal<=have?'Done. Nice.':mths?`About ${MON[when.getMonth()]} ${when.getFullYear()} at about ${eur(net)} a month`:'Not moving at this budget'}</small>
-    <div class="gl">${[['Pay',s.plan.pay,''],['Rent',k.rent,'−'],['Bills',k.bills,'−'],['Spending',s.plan.spend,'−'],['One-offs from the pot',s.plan.potUse||0,'−']].map(([l,v,sg])=>`<div><span>${l}</span><b>${sg}${eur(v)}</b></div>`).join('')}<div class="gs"><span>Saved a month</span><b>${eur(net)}</b></div></div></a>`;
+function moneyPage(s){
+  const p=s.plan,A=p.accounts||[],k=planCalc(s),ix=re=>(s.cards||[]).findIndex(c=>re.test(c.t)),days=A.filter(a=>a.at).map(a=>a.at).sort();
+  const accs=`<section class="card" id="c-money-${ix(/^bank accounts$/i)}" style="--c:${esc(s.color)}"><h3 class="mh">What’s in each account</h3>
+    ${A.map((a,i)=>a.bal==null?'':`<details class="md acct" data-ok="money/a${i}" ${OPEN.has('money/a'+i)?'open':''}><summary><b>${esc(a.t||a.n)}<small>${esc(a.n)}</small></b><em>${e2(a.bal)}</em></summary><div class="mdb"><p>${esc(a.p||'')}</p>
+      <form class="balf" data-bal="${i}"><input name="v" inputmode="decimal" placeholder="New balance" autocomplete="off" aria-label="New balance for ${esc(a.t||a.n)}" required><button class="pill go" type="submit">Update</button></form><small class="at">Last updated ${isoFmt(a.at)}</small></div></details>`).join('')}</section>`;
+  const sc=ix(/^savings$/i),sf=sc>=0?(s.cards[sc].f||[]):[],gf=sf.find(f=>/goal/i.test(f.l)),goal=gf?+(gf.v.match(/€([\d,]+)/)||[,'0'])[1].replace(/,/g,''):0;
+  const have=A.filter(a=>a.save).reduce((x,a)=>x+(+a.bal||0),0),net=k.save+(p.pot||0)-(p.potUse||0),mths=net>0&&goal>have?Math.ceil((goal-have)/net):0,w=new Date();w.setDate(1);w.setMonth(w.getMonth()+mths);
+  const sav=goal?`<section class="card goal" style="--c:${esc(s.color)}"><h3 class="mh">Savings goal</h3><p class="gn"><b>${eur(have)}</b> of ${eur(goal)}</p><div class="gb"><u style="width:${Math.min(100,Math.round(have/goal*100))}%"></u></div><small>${goal<=have?'Done. Nice.':mths?`Savings and the pot together. You’ll get there around ${MON[w.getMonth()]} ${w.getFullYear()}.`:'Not moving at this budget'}</small></section>`:'';
+  const pay=A.slice().sort((x,y)=>(y.rent?1:0)-(x.rent?1:0)||(x.left?1:0)-(y.left?1:0)).map(a=>a.rent?mrow('Rent','€'+a.rent,'to Eóin')+mrow(a.t,eur(a.in-a.rent),'stays in '+a.n):mrow(a.t||a.n,(a.left?'about ':'')+eur(a.in),a.left?'whatever’s left, to '+a.n:'to '+a.n)).join('');
+  const bc=(s.charts||[]).find(c=>/monthly bills/i.test(c.t)),cmp=(s.charts||[]).find(c=>c.type==='compare'),over=cmp?cmp.items.filter(x=>x.v2>x.v):[];
+  const bills=bc?drop('money/'+ix(/^bills$/i),'Bills',eur(k.bills)+' a month',bc.items.map(x=>mrow(x.l.replace(/\s*\([^)]*\)$/,''),eur(x.v))).join(''),'c-money-'+ix(/^bills$/i)):'';
+  const bud=drop('money/budget','Spending budget',eur(p.spend)+' a month',Object.entries(p.cats||{}).map(([l,v])=>{const m=l.match(/^(.*?)\s*\((.*)\)$/);return mrow(m?m[1]:l,eur(v),m?m[2]:'')}).join('')+(over.length?`<h4 class="sp-h">Where you usually go over</h4>${over.map(x=>mrow(x.l,eur(x.v2),'budget '+eur(x.v))).join('')}`:''));
+  const used=/^(savings|bills|bank accounts|coming up|pension|tax|flat)$/i;
+  const rest=(s.cards||[]).map((c,ci)=>used.test(c.t)?'':cardDrop(s,new RegExp('^'+c.t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$'))).join('');
+  return accs+sav+`<section class="card mlist" style="--c:${esc(s.color)}">${drop('money/payday','Next payday, what goes where',eur(A.reduce((x,a)=>x+(+a.in||0),0)),pay)}${bills}${bud}${cardDrop(s,/^coming up$/i,'Big costs coming up')}${cardDrop(s,/^savings$/i,'Savings notes')}${owesHtml(s)}${cardDrop(s,/^pension$/i)}${cardDrop(s,/^tax$/i)}${cardDrop(s,/^flat$/i)}${rest}</section>`;
 }
 function spendHtml(s){
   const p=s.plan,cats=p.cats||{},L=s.spends||[],now=new Date();
@@ -991,6 +988,11 @@ main.addEventListener('click',async e=>{
     }else{b.dataset.sure=1;b.textContent='Tap again to delete'}
   }
 });
+main.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.ok;if(k){if(e.target.open)OPEN.add(k);else OPEN.delete(k)}},true);
+main.addEventListener('submit',async e=>{const f=e.target.closest('[data-bal]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+  let x=f.v.value.replace(/[€\s]/g,'');x=/[.,]\d{1,2}$/.test(x)?x.replace(/[.,](?=.*[.,])/g,'').replace(',','.'):x.replace(/[.,]/g,'');const v=Math.round(parseFloat(x)*100)/100;if(!/^-?\d+(\.\d+)?$/.test(x)){toast('Type it as a number, like 560.50');return}
+  const sid=tab(),sec=S.secs[sid],before=sec.plan,plan=JSON.parse(JSON.stringify(before)),a=plan.accounts[+f.dataset.bal];a.bal=v;a.at=ymd(new Date());sec.plan=plan;OPEN.delete(sid+'/a'+f.dataset.bal);render();
+  if(!(await save(sid,sec.cards,{plan}))){sec.plan=before;render()}});
 main.addEventListener('submit',async e=>{const f=e.target.closest('[data-sick]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
   let a=f.a.value,b=f.b.value||a;if(!a)return;if(b<a)[a,b]=[b,a];
   const sid=tab(),sec=S.secs[sid],before=sec.sick||[],nw=sickSet([{a,b}]),had=sickSet(before);
