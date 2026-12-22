@@ -400,6 +400,22 @@ nav.tabs{flex:none;position:relative;z-index:30;background:var(--card);border-to
 .goal .gb u{animation:grow 1.1s ease-out .3s both}
 @keyframes grow{from{width:0}}
 @media (prefers-reduced-motion:reduce){.clap,.rhead,.goal .gb u,.cur{animation:none}}
+/* settings page */
+:root.calm *,:root.calm *::before,:root.calm *::after{animation:none!important;transition:none!important}
+:root.calm .ecg path{stroke-dashoffset:0}
+#main{zoom:var(--zoom,1)}
+.round[aria-pressed=true]{background:var(--accent);color:#fff}
+.set{--c:var(--accentink)}
+.set .sl{margin:16px 0 0;font-size:16px;font-weight:600}
+.set .seg{margin:8px 0 12px}.set .seg button{flex:1;min-height:44px;font-weight:700}
+.set .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.set .hint{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--mute)}
+.set .pgr{display:flex;align-items:center;gap:8px;min-height:56px;border-top:1px solid var(--line)}
+.set .pgr:first-child{border-top:0}
+.set .pgr b{flex:1;font-size:16px;font-weight:600}.set .pgr.off b{opacity:.55}
+.set .pgr .pill{min-width:44px;min-height:44px}.set .pgr .pill:disabled{opacity:.3}
+.set .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.set .btns .pill{min-height:44px}
+.set select{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;margin:8px 0 16px}
 </style>
 </head>
 <body>
@@ -409,7 +425,7 @@ nav.tabs{flex:none;position:relative;z-index:30;background:var(--card);border-to
       <h1 id="home">Life hub</h1>
       <button class="round add" id="fab" aria-label="Add a card"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="round" id="bsearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-      <button class="round" id="btheme" aria-label="Light or dark"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+      <button class="round" id="bset" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
     </div>
     <div class="sbox" id="sbox"><input id="q" type="search" placeholder="Search names, numbers, anything" autocomplete="off" aria-label="Search everything"></div>
   </div>
@@ -444,16 +460,57 @@ let saving=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hl=(s,q)=>{const t=esc(s);if(!q)return t;const i=t.toLowerCase().indexOf(esc(q).toLowerCase());return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+esc(q).length)+'</mark>'+t.slice(i+esc(q).length)};
 const toast=t=>{toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('on'),1400)};
-const list=()=>Object.entries(S.secs).map(([id,s])=>({id,...s})).filter(s=>!s.until||new Date()<=new Date(s.until+'T23:59:59')).sort((a,b)=>(a.order??99)-(b.order??99));
-const tab=()=>decodeURIComponent(location.hash.slice(1)).split('/')[0]||(list()[0]||{}).id||'emergency';
+const list=()=>Object.entries(S.secs).map(([id,s])=>({id,...s})).filter(s=>!s.until||new Date()<=new Date(s.until+'T23:59:59')).sort((a,b)=>{const o=SET.order||[],n=s=>{const i=o.indexOf(s.id);return i<0?1e3+(s.order??99):i};return n(a)-n(b)});
+const tab=()=>decodeURIComponent(location.hash.slice(1)).split('/')[0]||first()||'emergency';
 const phone=(v,l)=>{const s=String(v).trim(),d=s.replace(/[^\d]/g,'');if(!/^\+?[\d\s()-]+$/.test(s)||d.length<3||d.length>15)return false;if(l&&/number|nummer|\bid\b|policy|invoice|patient|student|bsn|account|serial/i.test(l)&&!/phone|helpline|tel/i.test(l))return false;return s[0]==='+'||s[0]==='0'||d.length<=4};
 const tel=v=>String(v).replace(/[^\d+]/g,'');
 const link=(sid,ci)=>`#${sid}/${ci}`;
 
-try{const th=localStorage.getItem('lh-theme');if(th)document.documentElement.dataset.theme=th}catch{}
-document.getElementById('btheme').addEventListener('click',()=>{
-  const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  const nx=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;try{localStorage.setItem('lh-theme',nx)}catch{}
+/* ---- settings: kept on this device only ---- */
+let SET={};try{SET=JSON.parse(localStorage.getItem('lh-set')||'{}')||{}}catch{}
+try{const th=localStorage.getItem('lh-theme');if(th)SET.theme=th}catch{}
+function applySet(){
+  const h=document.documentElement;
+  if(SET.theme)h.dataset.theme=SET.theme;else delete h.dataset.theme;
+  h.classList.toggle('calm',SET.calm==='1');h.style.setProperty('--zoom',SET.size||'1');
+}
+function putSet(k,v){
+  SET[k]=v;applySet();
+  try{localStorage.setItem('lh-set',JSON.stringify(SET));if(k==='theme'){if(v)localStorage.setItem('lh-theme',v);else localStorage.removeItem('lh-theme')}}catch{toast('Couldn’t save that setting')}
+}
+applySet();
+const shown=()=>list().filter(s=>!(SET.hide||[]).includes(s.id));
+const first=()=>(shown().find(s=>s.id===SET.start)||shown()[0]||list()[0]||{}).id;
+function settingsHtml(){
+  const seg=(k,label,opts)=>`<p class="sl">${label}</p><div class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${(SET[k]||opts[0][0])===v}">${l}</button>`).join('')}</div>`;
+  const all=list(),vis=shown();let at=0;try{at=JSON.parse(localStorage.getItem('lh-cache')||'{}').at||0}catch{}
+  const when=at?new Date(at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const rows=all.map((s,i)=>{const on=vis.some(x=>x.id===s.id);return `<div class="pgr${on?'':' off'}"><b>${esc(s.title)}</b><button type="button" class="pill" data-act="pgmove" data-id="${esc(s.id)}" data-d="-1" aria-label="Move ${esc(s.title)} up"${i?'':' disabled'}>↑</button><button type="button" class="pill" data-act="pgmove" data-id="${esc(s.id)}" data-d="1" aria-label="Move ${esc(s.title)} down"${i<all.length-1?'':' disabled'}>↓</button><button type="button" class="pill" data-act="pghide" data-id="${esc(s.id)}">${on?'Hide':'Show'}</button></div>`}).join('');
+  return `<h2 class="pg">Settings</h2><p class="lede">These only change this device.</p>
+  <section class="card set"><h3 class="mh">Look</h3>
+    ${seg('theme','Theme',[['','Auto'],['light','Light'],['dark','Dark']])}
+    ${seg('size','Text size',[['1','Normal'],['1.1','Large'],['1.18','Largest']])}
+    ${seg('calm','Animations',[['','On'],['1','Off']])}
+  </section>
+  ${GH&&all.length?`<section class="card set"><h3 class="mh">Pages</h3>
+    <label class="sl" for="setstart" style="display:block">Open on</label>
+    <select id="setstart">${vis.map(s=>`<option value="${esc(s.id)}"${s.id===first()?' selected':''}>${esc(s.title)}</option>`).join('')}</select>
+    ${drop('settings/pages','Order and hide pages',vis.length<all.length?`${all.length-vis.length} hidden`:'',`<p class="hint">Hiding a page only takes it off the bottom bar. Nothing is deleted, and search still finds it.</p>${rows}`)}
+  </section>`:''}
+  <section class="card set"><h3 class="mh">Saving</h3>
+    ${GH?`<p class="hint">Connected to ${esc(GH.repo)}.${when?` Last loaded ${esc(when)}.`:''}</p>
+    <div class="btns"><button type="button" class="pill" data-act="refresh">Refresh now</button></div>
+    ${drop('settings/key','Access key','',`<p class="hint">Copy it to connect another device or app. It opens all your private info, so don’t send it to anyone.</p>
+      <div class="btns"><button type="button" class="pill" data-act="keycopy">Copy key</button></div>
+      <form class="balf" data-newkey="1"><input name="tok" type="password" placeholder="Paste a new key" aria-label="New access key" autocomplete="off" required><button class="pill go" type="submit">Swap</button></form>
+      <p class="hint">Disconnecting takes the key and the saved copy off this device. Your info stays on GitHub. The cycle tracker and theory app may need the key again too.</p>
+      <div class="btns"><button type="button" class="pill del" data-act="keyout">Disconnect this device</button></div>`)}`
+    :`<p class="hint">Not connected yet.</p><div class="btns"><button type="button" class="pill go" data-act="connect">Connect</button></div>`}
+  </section>`;
+}
+document.getElementById('bset').addEventListener('click',()=>{
+  S.q='';qEl.value='';sbox.classList.remove('on');
+  if(tab()==='settings')location.hash=S.back||first()||'';else{S.back=S.secs[tab()]?tab():'';location.hash='settings'}
 });
 
 function nextDate(v){
@@ -842,15 +899,17 @@ function weekStrip(){
 }
 function render(){
   const t=tab(),secs=list();
-  nav.innerHTML=secs.map(s=>`<a href="#${s.id}" style="--c:${esc(s.color)}"${t===s.id&&!S.q?' aria-current="page"':''}>${icon(s.id)}${esc(s.title)}</a>`).join('');
+  document.getElementById('bset').setAttribute('aria-pressed',t==='settings');
+  nav.innerHTML=shown().map(s=>`<a href="#${s.id}" style="--c:${esc(s.color)}"${t===s.id&&!S.q?' aria-current="page"':''}>${icon(s.id)}${esc(s.title)}</a>`).join('');
   const cur=nav.querySelector('[aria-current]');
   if(cur){const l=cur.offsetLeft,r=l+cur.offsetWidth;if(l<nav.scrollLeft)nav.scrollLeft=l-8;else if(r>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=r-nav.clientWidth+8}
-  if(!S.ready)return;
+  if(t==='settings'&&!S.q.trim()){main.className='wrap';document.body.className='p-settings';main.innerHTML=settingsHtml();return}
+  if(!S.ready){if(!GH)setupScreen();return}
   if(!secs.length){main.innerHTML='<p class="msg">Nothing in here yet. Ask Claude to fill it in.</p>';return}
   const q=S.q.trim();
   if(q){main.innerHTML=search(secs,q);return}
   const s=secs.find(x=>x.id===t);
-  if(!s){location.hash=secs[0].id;return}
+  if(!s){location.hash=first();return}
   {const k=decodeURIComponent(location.hash.slice(1)).split('/')[1];if(k!==undefined)OPEN.add(s.id+'/'+k)}
   const cards=s.cards||[],sv=planView(s);main.className='wrap'+(s.id==='christmas'?' xmas':s.id==='emergency'?' med':'');document.body.className='p-'+s.id;
   main.innerHTML=`<h2 class="pg">${esc(s.title)}</h2>${s.blurb?`<p class="lede">${esc(s.blurb)}</p>`:'<div style="height:12px"></div>'}
@@ -916,7 +975,7 @@ function setupScreen(err){
 }
 let loading=false;
 async function load(){
-  if(!GH){S.ready=false;setupScreen();return}
+  if(!GH){S.ready=false;render();return}
   if(loading)return;loading=true;
   try{
     const cur=await ghGet('hub.json');
@@ -925,7 +984,9 @@ async function load(){
     S.secs=nx;S.ready=true;
     try{localStorage.setItem('lh-cache',JSON.stringify({secs:nx,at:Date.now()}))}catch{}
     try{const a=await ghGet('assignments.json');if(a&&Array.isArray(a.data.items)){try{localStorage.setItem('lh-cv',JSON.stringify(a.data))}catch{}CV.items=a.data.items.map(x=>({...x,due:new Date(x.due)})).filter(x=>!isNaN(x.due)).sort((x,y)=>x.due-y.due);CV.at=Date.parse(a.data.updated)||null}}catch{}
-    if(!S.edit&&(!same||tab()==='study'))render();
+    if(!S.edit&&tab()!=='settings'&&(!same||tab()==='study'))render();
+    else if(tab()==='settings'&&!same&&!main.querySelector('input:focus,select:focus'))render();
+    return true;
   }catch(e){
     if(e===401||e===403||e===404){setupScreen('That access key didn’t work. Make a new one and paste it in.')}
     else if(!S.ready)main.innerHTML='<p class="msg">Couldn’t reach GitHub. Check your connection and pull down to reload.</p>';
@@ -941,6 +1002,17 @@ function boot(){
 main.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act;
+  if(a==='set'){putSet(b.dataset.k,b.dataset.v);render();return}
+  if(a==='pgmove'){const o=list().map(s=>s.id),i=o.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];putSet('order',o);render();return}
+  if(a==='pghide'){const id=b.dataset.id,h=(SET.hide||[]).slice(),i=h.indexOf(id);
+    if(i>=0)h.splice(i,1);else{if(shown().length<2){toast('Keep at least one page');return}h.push(id)}
+    putSet('hide',h);render();return}
+  if(a==='refresh'){b.textContent='Refreshing…';if(await load()){render();toast('Up to date')}else if(b.isConnected)b.textContent='Refresh now';return}
+  if(a==='connect'){location.hash='';return}
+  if(a==='keycopy'){try{await navigator.clipboard.writeText(GH.token);toast('Key copied')}catch{toast('Copying was blocked')}return}
+  if(a==='keyout'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to disconnect';return}
+    try{['lh-gh','lh-cache','lh-cv'].forEach(k=>localStorage.removeItem(k))}catch{}
+    GH=null;S.secs={};S.ready=false;S.edit=null;CV.items=[];render();return}
   if(a==='cnt'){
     const s=b.dataset.s,c=+b.dataset.c,fi=+b.dataset.f;
     const cards=JSON.parse(JSON.stringify(S.secs[s].cards));const f=cards[c].f[fi];f.v=String(Math.max(0,(+f.v||0)+(+b.dataset.d)));
@@ -989,6 +1061,15 @@ main.addEventListener('click',async e=>{
   }
 });
 main.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.ok;if(k){if(e.target.open)OPEN.add(k);else OPEN.delete(k)}},true);
+main.addEventListener('change',e=>{if(e.target.id==='setstart'){putSet('start',e.target.value);toast('Saved')}});
+main.addEventListener('submit',async e=>{const f=e.target.closest('[data-newkey]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
+  const tok=f.elements.tok.value.trim(),old=GH;if(!tok)return;
+  /* try the new key first, so a bad paste never replaces one that works */
+  let ok=false,why='That key didn’t work, so I kept the old one';
+  try{const q=await fetch(`https://api.github.com/repos/${old.repo}/contents/hub.json?t=${Date.now()}`,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'});ok=q.ok}catch{why='Couldn’t reach GitHub, so I kept the old key'}
+  if(!ok){toast(why);return}
+  GH={token:tok,repo:old.repo};try{localStorage.setItem('lh-gh',JSON.stringify(GH))}catch{}
+  render();toast('New key saved')});
 main.addEventListener('submit',async e=>{const f=e.target.closest('[data-bal]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();
   let x=f.v.value.replace(/[€\s]/g,'');x=/[.,]\d{1,2}$/.test(x)?x.replace(/[.,](?=.*[.,])/g,'').replace(',','.'):x.replace(/[.,]/g,'');const v=Math.round(parseFloat(x)*100)/100;if(!/^-?\d+(\.\d+)?$/.test(x)){toast('Type it as a number, like 560.50');return}
   const sid=tab(),sec=S.secs[sid],before=sec.plan,plan=JSON.parse(JSON.stringify(before)),a=plan.accounts[+f.dataset.bal];a.bal=v;a.at=ymd(new Date());sec.plan=plan;OPEN.delete(sid+'/a'+f.dataset.bal);render();
@@ -1026,7 +1107,7 @@ document.getElementById('bsearch').addEventListener('click',()=>{
   const on=sbox.classList.toggle('on');
   if(on)qEl.focus();else{S.q='';qEl.value='';render()}
 });
-document.getElementById('home').addEventListener('click',()=>{S.q='';qEl.value='';sbox.classList.remove('on');location.hash=(list()[0]||{}).id||'';render();document.getElementById('scroller').scrollTop=0});
+document.getElementById('home').addEventListener('click',()=>{S.q='';qEl.value='';sbox.classList.remove('on');location.hash=first()||'';render();document.getElementById('scroller').scrollTop=0});
 window.addEventListener('hashchange',()=>{S.edit=null;if(S.q){S.q='';qEl.value='';sbox.classList.remove('on')}render();if(!location.hash.includes('/'))document.getElementById('scroller').scrollTop=0});
 render();
 
